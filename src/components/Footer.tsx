@@ -47,18 +47,18 @@ export function Footer({
           {/* Main Editorial Contact Block (Left: 7 cols) */}
           <ScrollReveal delay={0.06} yOffset={20} className="lg:col-span-7 space-y-8">
             <div className="space-y-4">
-              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 ¿Tienes un proyecto en mente?
-              </h3>
+              </h2>
             </div>
 
             {/* Direct Email Action Row */}
             <div className="pt-2 space-y-4">
               {email && (
                 <div className="p-4 sm:p-5 rounded-xl border border-white/10 bg-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono">
-                  <div className="flex items-center gap-3 overflow-hidden">
+                  <div className="flex items-center gap-3 min-w-0">
                     <Mail size={18} className="text-emerald-400 shrink-0" />
-                    <span className="text-white text-sm sm:text-base font-medium truncate select-all">
+                    <span className="text-white text-xs sm:text-base font-medium break-all sm:break-normal select-all">
                       {email}
                     </span>
                   </div>
@@ -123,19 +123,24 @@ export function Footer({
 
             {socialLinks && socialLinks.length > 0 ? (
               <StaggerContainer staggerDelay={0.06} className="divide-y divide-white/5">
-                {socialLinks.map((social) => (
+                {socialLinks.map((social) => {
+                  const platformLabel =
+                    social.platform.toLowerCase() === "github"
+                      ? "GitHub"
+                      : social.platform;
+                  return (
                   <StaggerItem key={social.id} yOffset={12}>
                     <a
                       href={normalizeExternalUrl(social.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center py-3.5 group text-slate-300 hover:text-white transition-colors"
-                      aria-label={`Visitar canal oficial de ${social.platform}`}
+                      aria-label={`Visitar canal oficial de ${platformLabel}`}
                     >
                       <div className="flex items-center gap-2.5">
                         <DynamicIcon name={social.icon_name} size={16} />
                         <span className="text-sm font-medium group-hover:text-emerald-300 transition-colors">
-                          {social.platform}
+                          {platformLabel}
                         </span>
                         <ArrowUpRight
                           size={14}
@@ -144,7 +149,8 @@ export function Footer({
                       </div>
                     </a>
                   </StaggerItem>
-                ))}
+                  );
+                })}
               </StaggerContainer>
             ) : null}
           </ScrollReveal>

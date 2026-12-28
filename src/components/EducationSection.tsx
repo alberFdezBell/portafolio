@@ -16,9 +16,13 @@ export interface EducationItem {
 
 interface EducationSectionProps {
   education: EducationItem[];
+  sectionNumber?: string;
 }
 
-export function EducationSection({ education }: EducationSectionProps) {
+export function EducationSection({
+  education,
+  sectionNumber = "04",
+}: EducationSectionProps) {
   const [expandedIds, setExpandedIds] = useState<Record<number, boolean>>({});
 
   const toggleExpand = (id: number) => {
@@ -35,10 +39,10 @@ export function EducationSection({ education }: EducationSectionProps) {
         {/* Editorial Section Header */}
         <ScrollReveal yOffset={20}>
           <div className="flex flex-col items-start mb-12 sm:mb-14">
-            <div className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
+            <h2 className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
               <span className="w-6 sm:w-8 h-px bg-emerald-400/70" aria-hidden="true" />
-              <span>04 / Formación</span>
-            </div>
+              <span>{sectionNumber} / Formación</span>
+            </h2>
           </div>
         </ScrollReveal>
 
@@ -102,28 +106,35 @@ export function EducationSection({ education }: EducationSectionProps) {
                       </p>
                     )}
 
-                    {/* Expandable Description with smooth CSS Grid transition */}
+                    {/* Description preview with ellipsis + expand/collapse toggle */}
                     <div
                       id={`edu-desc-${item.id}`}
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out cursor-default ${
-                        isExpanded
-                          ? "grid-rows-[1fr] opacity-100 mt-2"
-                          : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                      }`}
+                      className="pt-1 cursor-default"
                     >
-                      <div className="overflow-hidden">
-                        <div className="pt-2 pb-1">
-                          {item.description ? (
-                            <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed whitespace-pre-line font-normal border-l-2 border-emerald-500/40 pl-4 py-2 bg-black/30 rounded-r-lg">
-                              {item.description}
-                            </p>
-                          ) : (
-                            <p className="text-xs font-mono text-slate-500 italic pl-4 py-1">
-                              Descripción detallada en preparación.
-                            </p>
-                          )}
+                      {item.description ? (
+                        <div className="border-l-2 border-emerald-500/40 pl-4 py-2 bg-black/30 rounded-r-lg space-y-2">
+                          <p
+                            className={`text-xs sm:text-sm text-slate-300/90 leading-relaxed whitespace-pre-line font-normal ${
+                              isExpanded ? "" : "line-clamp-2"
+                            }`}
+                          >
+                            {item.description}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(item.id)}
+                            aria-expanded={isExpanded}
+                            aria-controls={`edu-desc-${item.id}`}
+                            className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                          >
+                            <span>{isExpanded ? "Ver menos" : "Ver más"}</span>
+                          </button>
                         </div>
-                      </div>
+                      ) : (
+                        <p className="text-xs font-mono text-slate-500 italic pl-4 py-1">
+                          Descripción detallada en preparación.
+                        </p>
+                      )}
                     </div>
                   </div>
 

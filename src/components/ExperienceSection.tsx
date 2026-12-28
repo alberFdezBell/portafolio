@@ -18,79 +18,32 @@ export interface ExperienceItem {
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
+  sectionNumber?: string;
 }
 
 function ExperienceTechList({ skills }: { skills: string[] }) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const [rowEndIndices, setRowEndIndices] = React.useState<Set<number>>(
-    () => new Set([skills.length - 1])
-  );
-
-  React.useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const calculateRowEnds = () => {
-      const items = Array.from(el.children) as HTMLElement[];
-      if (items.length === 0) return;
-
-      const ends = new Set<number>();
-      for (let i = 0; i < items.length - 1; i++) {
-        // If the next item starts on a new line (higher offsetTop), current item ends the row
-        if (items[i + 1].offsetTop > items[i].offsetTop) {
-          ends.add(i);
-        }
-      }
-      ends.add(items.length - 1);
-      setRowEndIndices(ends);
-    };
-
-    calculateRowEnds();
-
-    let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(() => {
-        calculateRowEnds();
-      });
-      resizeObserver.observe(el);
-    }
-
-    window.addEventListener("resize", calculateRowEnds, { passive: true });
-
-    return () => {
-      if (resizeObserver) resizeObserver.disconnect();
-      window.removeEventListener("resize", calculateRowEnds);
-    };
-  }, [skills]);
-
   return (
-    <div
-      ref={containerRef}
-      className="flex-1 flex flex-wrap items-center gap-y-1.5 text-slate-400"
-    >
-      {skills.map((skill, idx) => {
-        const isRowEnd = rowEndIndices.has(idx);
-        return (
-          <span key={idx} className="inline-flex items-center">
-            <span className="hover:text-emerald-300 transition-colors">
-              {skill}
-            </span>
-            {!isRowEnd && (
-              <span
-                className="text-emerald-500/50 mx-2 select-none"
-                aria-hidden="true"
-              >
-                /
-              </span>
-            )}
+    <ul className="flex-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-slate-400 list-none m-0 p-0">
+      {skills.map((skill, idx) => (
+        <li key={idx} className="inline-flex items-center gap-2">
+          <span className="hover:text-emerald-300 transition-colors">
+            {skill}
           </span>
-        );
-      })}
-    </div>
+          {idx < skills.length - 1 && (
+            <span className="text-emerald-500/40 select-none" aria-hidden="true">
+              /
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-export function ExperienceSection({ experiences }: ExperienceSectionProps) {
+export function ExperienceSection({
+  experiences,
+  sectionNumber = "02",
+}: ExperienceSectionProps) {
   const [expandedIds, setExpandedIds] = useState<Record<number, boolean>>({});
 
   const toggleExpand = (id: number) => {
@@ -107,10 +60,10 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
         {/* Editorial Section Header */}
         <ScrollReveal yOffset={20}>
           <div className="flex flex-col items-start mb-12 sm:mb-14">
-            <div className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
+            <h2 className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
               <span className="w-6 sm:w-8 h-px bg-emerald-400/70" aria-hidden="true" />
-              <span>02 / Carrera y Experiencia</span>
-            </div>
+              <span>{sectionNumber} / Carrera y Experiencia</span>
+            </h2>
           </div>
         </ScrollReveal>
 
@@ -136,9 +89,9 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                     <span className="inline-block text-xs text-emerald-400 font-semibold tracking-wide">
                       {exp.start_date} — {exp.is_current ? "Presente" : exp.end_date}
                     </span>
-                    <h4 className="text-lg font-bold text-white tracking-tight">
+                    <p className="text-lg font-bold text-white tracking-tight">
                       {exp.company}
-                    </h4>
+                    </p>
                     {exp.location && (
                       <p className="text-xs text-slate-500">
                         {exp.location}
@@ -181,29 +134,36 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                       </span>
                     </div>
 
-                    {/* Expandable Description with smooth CSS Grid animation */}
+                    {/* Description preview with ellipsis + expand/collapse toggle */}
                     <div
                       id={`exp-desc-${exp.id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out cursor-default ${
-                        isExpanded
-                          ? "grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                      }`}
+                      className="pt-1 cursor-default"
                     >
-                      <div className="overflow-hidden">
-                        <div className="pt-2 pb-1">
-                          {exp.description ? (
-                            <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed whitespace-pre-line font-normal border-l-2 border-emerald-500/40 pl-4 py-2 bg-black/30 rounded-r-lg">
-                              {exp.description}
-                            </p>
-                          ) : (
-                            <p className="text-xs font-mono text-slate-500 italic pl-4 py-1">
-                              Descripción detallada en preparación.
-                            </p>
-                          )}
+                      {exp.description ? (
+                        <div className="border-l-2 border-emerald-500/40 pl-4 py-2 bg-black/30 rounded-r-lg space-y-2">
+                          <p
+                            className={`text-sm sm:text-base text-slate-300/90 leading-relaxed whitespace-pre-line font-normal ${
+                              isExpanded ? "" : "line-clamp-2"
+                            }`}
+                          >
+                            {exp.description}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(exp.id)}
+                            aria-expanded={isExpanded}
+                            aria-controls={`exp-desc-${exp.id}`}
+                            className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                          >
+                            <span>{isExpanded ? "Ver menos" : "Ver más"}</span>
+                          </button>
                         </div>
-                      </div>
+                      ) : (
+                        <p className="text-xs font-mono text-slate-500 italic pl-4 py-1">
+                          Descripción detallada en preparación.
+                        </p>
+                      )}
                     </div>
 
                     {/* Tech stack as clean inline tags aligned in their own column */}

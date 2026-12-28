@@ -50,14 +50,14 @@ export function generatePersonSchema(profile: ProfileData, siteUrl: string) {
     image: profile.avatar_url,
     sameAs: [profile.github_url, profile.linkedin_url].filter(Boolean),
     knowsAbout: [
-      "Software Engineering",
-      "Full Stack Development",
-      "Cloud Architecture",
-      "Docker",
+      "Desarrollo Web",
       "Next.js",
       "TypeScript",
-      "DevOps",
-      "Security & 2FA",
+      "React",
+      "Node.js",
+      "Docker",
+      "Administración de Sistemas",
+      "Redes y Conectividad",
     ],
   };
 }

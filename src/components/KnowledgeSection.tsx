@@ -17,6 +17,7 @@ export interface KnowledgeCategoryItem {
 interface KnowledgeSectionProps {
   categories: KnowledgeCategoryItem[];
   onSelectCategory: (category: KnowledgeCategoryItem) => void;
+  sectionNumber?: string;
 }
 
 const ITEMS_PER_PAGE = 6;
@@ -24,6 +25,7 @@ const ITEMS_PER_PAGE = 6;
 export function KnowledgeSection({
   categories = [],
   onSelectCategory,
+  sectionNumber = "05",
 }: KnowledgeSectionProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const totalPages = Math.ceil(categories.length / ITEMS_PER_PAGE);
@@ -51,10 +53,10 @@ export function KnowledgeSection({
         {/* Editorial Section Header */}
         <ScrollReveal yOffset={20}>
           <div className="flex flex-col items-start mb-12 sm:mb-14">
-            <div className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
+            <h2 className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
               <span className="w-6 sm:w-8 h-px bg-emerald-400/70" aria-hidden="true" />
-              <span>05 / Conocimientos</span>
-            </div>
+              <span>{sectionNumber} / Conocimientos</span>
+            </h2>
           </div>
         </ScrollReveal>
 

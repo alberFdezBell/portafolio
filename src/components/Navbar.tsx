@@ -6,9 +6,15 @@ import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
   className?: string;
+  showProjects?: boolean;
+  showKnowledge?: boolean;
 }
 
-export function Navbar({ className = "" }: NavbarProps) {
+export function Navbar({
+  className = "",
+  showProjects = true,
+  showKnowledge = true,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,11 +28,11 @@ export function Navbar({ className = "" }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { name: "Historia", targetId: "historia" },
+    { name: "Sobre mí", targetId: "historia" },
     { name: "Experiencia", targetId: "experiencia" },
-    { name: "Proyectos", targetId: "proyectos" },
-    { name: "Estudios", targetId: "estudios" },
-    { name: "Conocimientos", targetId: "conocimientos" },
+    ...(showProjects ? [{ name: "Proyectos", targetId: "proyectos" }] : []),
+    { name: "Formación", targetId: "estudios" },
+    ...(showKnowledge ? [{ name: "Conocimientos", targetId: "conocimientos" }] : []),
     { name: "Contacto", targetId: "contacto" },
   ];
 
@@ -91,7 +97,8 @@ export function Navbar({ className = "" }: NavbarProps) {
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
-          aria-label="Abrir menú"
+          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>

@@ -29,16 +29,16 @@ export const metadata: Metadata = {
     template: "%s | Alberto Fernández Bellido",
   },
   description:
-    "Portafolio profesional de Alberto Fernández Bellido. Ingeniero de software especializado en Next.js, Node.js, arquitecturas Docker y soluciones cloud.",
+    "Portafolio de Alberto Fernández Bellido. Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR).",
   keywords: [
     "Alberto Fernández Bellido",
-    "Full-Stack Developer",
-    "Ingeniero de Software",
-    "Docker",
-    "Portainer",
+    "Desarrollador Web Junior",
+    "DAW",
+    "SMR",
     "Next.js",
     "TypeScript",
-    "DevOps",
+    "Docker",
+    "Sistemas y Redes",
     "Portafolio Desarrollador",
   ],
   authors: [{ name: "Alberto Fernández Bellido", url: siteUrl }],
@@ -52,23 +52,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Alberto Fernández Bellido",
     description:
-      "Portafolio técnico de Alberto Fernández Bellido. Explora mi trayectoria, experiencia laboral, proyectos desplegados y arquitectura de sistemas.",
+      "Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR). Trayectoria, formación y proyectos.",
     siteName: "Alberto Fernández Bellido",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&h=630&q=80",
-        width: 1200,
-        height: 630,
-        alt: "Alberto Fernández Bellido - Full-Stack Developer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alberto Fernández Bellido",
     description:
-      "Portafolio técnico de Alberto Fernández Bellido. Explora proyectos, experiencia y arquitectura cloud.",
-    creator: "@alberFdezBell",
+      "Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR).",
   },
   robots: {
     index: true,

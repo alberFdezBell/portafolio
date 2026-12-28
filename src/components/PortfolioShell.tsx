@@ -265,11 +265,23 @@ export function PortfolioShell({
   }, [isKnowledgeDetailOpen, isDetailOpen]);
 
   const isAnyOverlayActive = isDetailOpen || isKnowledgeDetailOpen;
+  const hasProjects = projects.length > 0;
+  const hasKnowledge = knowledgeCategories.length > 0;
+
+  let sectionCounter = 0;
+  const nextSectionNumber = () => String(++sectionCounter).padStart(2, "0");
+  const storyNumber = nextSectionNumber();
+  const experienceNumber = nextSectionNumber();
+  const projectsNumber = hasProjects ? nextSectionNumber() : "";
+  const educationNumber = nextSectionNumber();
+  const knowledgeNumber = hasKnowledge ? nextSectionNumber() : "";
 
   return (
     <div className="relative min-h-screen bg-[#090d16] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
       {/* Fixed Navbar with camera tracking pan transition synchronized */}
       <Navbar
+        showProjects={hasProjects}
+        showKnowledge={hasKnowledge}
         className={`transition-transform duration-[750ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isAnyOverlayActive ? "-translate-x-full pointer-events-none" : "translate-x-0"
         }`}
@@ -296,21 +308,34 @@ export function PortfolioShell({
             aboutStory={profile.about_story}
             avatarUrl={profile.avatar_url}
             name={profile.name}
+            sectionNumber={storyNumber}
           />
 
-          <ExperienceSection experiences={experiences} />
-
-          <ProjectsSection
-            projects={projects}
-            onSelectProject={handleOpenProject}
+          <ExperienceSection
+            experiences={experiences}
+            sectionNumber={experienceNumber}
           />
 
-          <EducationSection education={education} />
+          {hasProjects && (
+            <ProjectsSection
+              projects={projects}
+              onSelectProject={handleOpenProject}
+              sectionNumber={projectsNumber}
+            />
+          )}
 
-          <KnowledgeSection
-            categories={knowledgeCategories}
-            onSelectCategory={handleSelectKnowledgeCategory}
+          <EducationSection
+            education={education}
+            sectionNumber={educationNumber}
           />
+
+          {hasKnowledge && (
+            <KnowledgeSection
+              categories={knowledgeCategories}
+              onSelectCategory={handleSelectKnowledgeCategory}
+              sectionNumber={knowledgeNumber}
+            />
+          )}
         </main>
 
         <Footer

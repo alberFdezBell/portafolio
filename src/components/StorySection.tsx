@@ -8,9 +8,15 @@ interface StorySectionProps {
   aboutStory: string;
   avatarUrl: string;
   name: string;
+  sectionNumber?: string;
 }
 
-export function StorySection({ aboutStory, avatarUrl, name }: StorySectionProps) {
+export function StorySection({
+  aboutStory,
+  avatarUrl,
+  name,
+  sectionNumber = "01",
+}: StorySectionProps) {
   const paragraphs = (aboutStory || "")
     .split("\n\n")
     .map((p) => p.trim())
@@ -76,18 +82,18 @@ export function StorySection({ aboutStory, avatarUrl, name }: StorySectionProps)
     if (!hasStarted) return;
     if (charIndex >= fullText.length) return;
 
-    // Fast terminal stream chunking: advance 3 to 4 characters per step
+    // Snappy terminal stream chunking: advance 8 to 12 characters per step so reading is never blocked
     const charsRemaining = fullText.length - charIndex;
-    const step = Math.min(charsRemaining, Math.floor(Math.random() * 2) + 3);
+    const step = Math.min(charsRemaining, Math.floor(Math.random() * 5) + 8);
 
     const chunk = fullText.slice(charIndex, charIndex + step);
-    let delay = Math.floor(Math.random() * 4) + 4; // 4ms - 8ms
+    let delay = 4;
 
-    // Subtle micro-pauses at punctuation & paragraphs for organic terminal rhythm
-    if (chunk.includes(".") || chunk.includes("\n")) {
-      delay += 16;
-    } else if (chunk.includes(",") || chunk.includes(" ")) {
-      delay += 6;
+    // Very subtle pause at paragraph breaks only
+    if (chunk.includes("\n")) {
+      delay = 14;
+    } else if (chunk.includes(".")) {
+      delay = 8;
     }
 
     const timer = setTimeout(() => {
@@ -142,10 +148,10 @@ export function StorySection({ aboutStory, avatarUrl, name }: StorySectionProps)
         {/* Editorial Section Header */}
         <ScrollReveal yOffset={20}>
           <div className="flex flex-col items-start mb-12 sm:mb-14">
-            <div className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
+            <h2 className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
               <span className="w-6 sm:w-8 h-px bg-emerald-400/70" aria-hidden="true" />
-              <span>01 / Sobre mí</span>
-            </div>
+              <span>{sectionNumber} / Sobre mí</span>
+            </h2>
           </div>
         </ScrollReveal>
 

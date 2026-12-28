@@ -37,6 +37,7 @@ export interface ProjectItem {
 interface ProjectsSectionProps {
   projects: ProjectItem[];
   onSelectProject?: (proj: ProjectItem) => void;
+  sectionNumber?: string;
 }
 
 const ITEMS_PER_PAGE = 6;
@@ -72,7 +73,11 @@ function renderStatusBadge(status?: string) {
   );
 }
 
-export function ProjectsSection({ projects = [], onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({
+  projects = [],
+  onSelectProject,
+  sectionNumber = "03",
+}: ProjectsSectionProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
 
@@ -97,10 +102,10 @@ export function ProjectsSection({ projects = [], onSelectProject }: ProjectsSect
         <ScrollReveal yOffset={20}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14">
             <div>
-              <div className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
+              <h2 className="text-sm sm:text-base font-mono font-medium tracking-wider text-emerald-400 uppercase flex items-center gap-2.5">
                 <span className="w-6 sm:w-8 h-px bg-emerald-400/70" aria-hidden="true" />
-                <span>03 / Proyectos</span>
-              </div>
+                <span>{sectionNumber} / Proyectos</span>
+              </h2>
             </div>
             <span className="font-mono text-xs text-slate-500 pb-1">
               [ {projects.length} sistemas documentados ]
