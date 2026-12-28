@@ -86,14 +86,6 @@ export function Hero({
             <span className="inline-block w-2 sm:w-3.5 h-7 sm:h-11 lg:h-14 bg-emerald-400 terminal-cursor ml-2 sm:ml-3 align-middle shrink-0" />
           </span>
         </h1>
-
-        <p
-          className={`max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-400 font-normal leading-relaxed transition-all duration-700 ${
-            isCompleted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-          }`}
-        >
-          Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR).
-        </p>
       </div>
 
       {/* Bottom Interactive Arrow Button (Appears when typing completes) */}
