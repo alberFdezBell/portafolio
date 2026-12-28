@@ -46,6 +46,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/afb-icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/afb-icon.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "es_ES",
@@ -54,12 +62,22 @@ export const metadata: Metadata = {
     description:
       "Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR). Trayectoria, formación y proyectos.",
     siteName: "Alberto Fernández Bellido",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "AFB — Alberto Fernández Bellido",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alberto Fernández Bellido",
     description:
       "Desarrollador web junior en formación (DAW) con base en sistemas, redes y despliegue (SMR).",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

@@ -28,6 +28,12 @@ export function checkRateLimit(ip: string): { allowed: boolean; waitSeconds?: nu
     };
   }
 
+  // Previous block expired: clear stale counter so the user can retry
+  if (entry.blockedUntil > 0 && entry.blockedUntil <= now) {
+    loginRateLimit.delete(ip);
+    return { allowed: true };
+  }
+
   if (entry.attempts >= 5) {
     entry.blockedUntil = now + 15 * 60 * 1000; // 15 mins block
     return {

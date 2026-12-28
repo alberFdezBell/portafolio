@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   safeCompare,
   createSessionToken,
@@ -72,6 +72,23 @@ describe("Authentication & Security Module", () => {
       const check = checkRateLimit(testIp);
       expect(check.allowed).toBe(false);
       expect(check.waitSeconds).toBeGreaterThan(0);
+    });
+
+    it("unblocks IP automatically after 15 minutes block expires", () => {
+      vi.useFakeTimers();
+      try {
+        for (let i = 0; i < 5; i++) {
+          recordFailedAttempt(testIp);
+        }
+        expect(checkRateLimit(testIp).allowed).toBe(false);
+
+        // Advance time past the 15-minute lockout
+        vi.advanceTimersByTime(15 * 60 * 1000 + 1);
+
+        expect(checkRateLimit(testIp).allowed).toBe(true);
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     it("unblocks IP when reset", () => {
