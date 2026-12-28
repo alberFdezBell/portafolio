@@ -6,15 +6,13 @@ import { ScrollReveal } from "./ScrollReveal";
 
 interface StorySectionProps {
   aboutStory: string;
-  avatarUrl: string;
-  name: string;
+  avatarUrl?: string;
+  name?: string;
   sectionNumber?: string;
 }
 
 export function StorySection({
   aboutStory,
-  avatarUrl,
-  name,
   sectionNumber = "01",
 }: StorySectionProps) {
   const paragraphs = (aboutStory || "")
@@ -155,7 +153,7 @@ export function StorySection({
           </div>
         </ScrollReveal>
 
-        {/* Narrative Article with Floating Image Wrap & Live Typewriter */}
+        {/* Narrative Article with Live Typewriter */}
         <ScrollReveal delay={0.08} yOffset={24}>
           <article className="border-l-2 border-emerald-500/20 pl-6 sm:pl-10 py-1 text-slate-300 select-text">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500 pb-6 select-none">
@@ -164,21 +162,6 @@ export function StorySection({
             </div>
 
             <div className="relative">
-              {/* Profile Photo Floated Right on sm+ screens; hidden on mobile (aspect ratio 817/1448 pre-reservado para CLS cero) */}
-              <div className="hidden sm:block sm:float-right sm:ml-8 sm:mb-4 w-44 sm:w-48 md:w-52 max-w-full aspect-[817/1448]">
-                <div className="overflow-hidden rounded-xl w-full h-full">
-                  <img
-                    src={avatarUrl || "/alberto01.webp"}
-                    alt={`Foto de ${name}`}
-                    width={817}
-                    height={1448}
-                    className="w-full h-full object-cover rounded-xl"
-                    loading="eager"
-                    decoding="sync"
-                  />
-                </div>
-              </div>
-
               {/* Semantic Full Text for Search Engine Crawlers & Screen Readers */}
               <div className="sr-only">
                 {paragraphs.map((p, idx) => (

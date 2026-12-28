@@ -22,7 +22,7 @@ describe("StorySection component", () => {
     expect(header).toBeInTheDocument();
   });
 
-  it("reserves image aspect ratio to prevent CLS / layout shift", () => {
+  it("renders narrative text without profile image", () => {
     const { container } = render(
       <StorySection
         aboutStory="Historia de prueba"
@@ -31,13 +31,7 @@ describe("StorySection component", () => {
       />
     );
 
-    const imageWrapper = container.querySelector(".aspect-\\[817\\/1448\\]");
-    expect(imageWrapper).toBeInTheDocument();
-
-    const img = screen.getByAltText("Foto de Alberto");
-    expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute("loading", "eager");
-    expect(img).toHaveAttribute("width", "817");
-    expect(img).toHaveAttribute("height", "1448");
+    expect(container.querySelector("img")).not.toBeInTheDocument();
+    expect(container.querySelector(".sr-only p")).toHaveTextContent("Historia de prueba");
   });
 });
